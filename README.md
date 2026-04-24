@@ -1,6 +1,146 @@
-# ArticlesFrontend
+# Articles Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+Angular frontend application for managing articles with full CRUD functionality. This project follows modern Angular best practices with clean architecture, SOLID principles, and reactive programming patterns.
+
+## 🏗️ Architecture
+
+### Clean Architecture with Feature Modules
+
+The project follows a **Clean Architecture** approach with clear separation of concerns:
+
+```
+src/app/
+├── core/           # Global services (ConfigService)
+├── features/       # Feature modules
+│   └── articles/   # Article management feature
+│       ├── components/  # UI components
+│       ├── facade/     # Business logic layer
+│       ├── models/     # Data models
+│       ├── pages/      # Container components
+│       └── services/  # API services
+└── shared/         # Shared components (empty for now)
+```
+
+### Design Patterns Used
+
+#### 1. Facade Pattern
+```typescript
+@Injectable({ providedIn: 'root' })
+export class ArticleFacade {
+  articles$ = new BehaviorSubject<Article[]>([]);
+  // Encapsulates business logic and state management
+}
+```
+
+#### 2. Observer Pattern
+```typescript
+// Reactive state management with BehaviorSubject
+articles$ = new BehaviorSubject<Article[]>([]);
+// Components subscribe to data changes
+```
+
+#### 3. Service Layer Pattern
+```typescript
+@Injectable({ providedIn: 'root' })
+export class ArticleService {
+  // Abstracts HTTP communication with the API
+}
+```
+
+#### 4. Container/Presentation Pattern
+- **Container**: `ArticleContainer` - Business logic and data orchestration
+- **Presentation**: `ArticleListComponent` - Pure UI component
+
+## 📋 SOLID Principles
+
+### ✅ Single Responsibility Principle (SRP)
+- `ArticleService`: Only handles HTTP communication
+- `ArticleFacade`: Only manages state and business logic
+- `ArticleListComponent`: Only handles UI presentation
+- `ArticleContainer`: Only orchestrates data flow
+
+### ✅ Open/Closed Principle (OCP)
+- Injectable services allow extension without modification
+- ConfigService enables configuration changes without code changes
+
+### ✅ Liskov Substitution Principle (LSP)
+- Consistent interfaces throughout the application
+- Components can be replaced with similar implementations
+
+### ✅ Interface Segregation Principle (ISP)
+- Specific interfaces like `Article` vs generic ones
+- Well-defined service responsibilities
+
+### ✅ Dependency Inversion Principle (DIP)
+- Constructor dependency injection
+- High-level modules depend on abstractions (`ConfigService`)
+
+## 🔄 Additional Patterns
+
+### Reactive Programming
+```typescript
+// RxJS for stream-based data handling
+this.service.list().subscribe(data => this.articles$.next(data));
+```
+
+### Immutable State
+```typescript
+// Spread operator for immutability
+this.update.emit({ article: { ...this.newArticle }, id: this.editingId });
+```
+
+### Configuration Management
+```typescript
+// Centralized configuration
+this.configService.getApiUrl() + this.configService.getArticlesEndpoint()
+```
+
+## 🎨 UI Patterns
+
+### Component-Based Architecture
+- Standalone, reusable components
+- Input/Output communication pattern
+
+### Form Validation Pattern
+- Template-driven forms with declarative validation
+- Real-time visual feedback
+
+## 🚀 Features
+
+- **Full CRUD Operations**: Create, Read, Update, Delete articles
+- **Form Validation**: Client-side validation with visual feedback
+- **Responsive Design**: Bootstrap-based responsive UI
+- **State Management**: Reactive state with RxJS
+- **Error Handling**: Proper error handling and user feedback
+- **Type Safety**: Full TypeScript implementation
+
+## 🛠️ Technology Stack
+
+- **Angular 21.2.8** - Modern Angular framework
+- **TypeScript** - Type-safe JavaScript
+- **RxJS** - Reactive programming
+- **Bootstrap 5.3.3** - UI framework
+- **Angular Forms** - Form handling and validation
+
+## 📡 API Integration
+
+The application integrates with a FastAPI backend running on `localhost:8000`:
+
+- **GET** `/articles` - List all articles
+- **POST** `/articles` - Create new article
+- **PUT** `/articles/{id}` - Update article
+- **DELETE** `/articles/{id}` - Delete article
+
+## 🔧 Configuration
+
+Configuration is managed through `ConfigService` and `public/config.json`:
+
+```json
+{
+  "apiUrl": "http://localhost:8000",
+  "articlesEndpoint": "/articles"
+}
+```
 
 ## Development server
 
