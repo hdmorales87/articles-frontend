@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "orders-frontend": {
+    "articles-frontend": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "orders-frontend:build:production"
+              "buildTarget": "articles-frontend:build:production"
             },
             "development": {
-              "buildTarget": "orders-frontend:build:development"
+              "buildTarget": "articles-frontend:build:development"
             }
           },
           "defaultConfiguration": "development"

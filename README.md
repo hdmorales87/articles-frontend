@@ -1,4 +1,4 @@
-# OrdersFrontend
+# ArticlesFrontend
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
 
@@ -85,14 +85,14 @@ docker-compose logs -f
 
 ```bash
 # Build the Docker image
-docker build -t orders-frontend:latest .
+docker build -t articles-frontend:latest .
 
 # Run the container
-docker run -p 80:80 --name orders-frontend orders-frontend:latest
+docker run -p 80:80 --name articles-frontend articles-frontend:latest
 
 # Stop and remove the container
-docker stop orders-frontend
-docker rm orders-frontend
+docker stop articles-frontend
+docker rm articles-frontend
 ```
 
 ### Environment Variables
@@ -100,8 +100,8 @@ docker rm orders-frontend
 The application supports the following environment variables:
 
 - `NODE_ENV`: Set to `production` for production builds
-- `ORDERS_API_URL`: Backend API URL (default: `http://localhost:8081`)
-- `ORDERS_ENDPOINT`: API endpoint path (default: `/orders`)
+- `ARTICLES_API_URL`: Backend API URL (default: `http://localhost:8000`)
+- `ARTICLES_ENDPOINT`: API endpoint path (default: `/articles`)
 
 ### Container Configuration
 

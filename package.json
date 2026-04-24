@@ -1,5 +1,5 @@
 {
-  "name": "orders-frontend",
+  "name": "articles-frontend",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",

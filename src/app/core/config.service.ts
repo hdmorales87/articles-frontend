@@ -4,7 +4,7 @@ import { firstValueFrom } from 'rxjs';
 
 interface Config {
   apiUrl: string;
-  ordersEndpoint: string;
+  articlesEndpoint: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -24,8 +24,8 @@ export class ConfigService {
       console.error('Failed to load config:', error);
       // Fallback to default
       this.configSignal.set({
-        apiUrl: 'http://localhost:8080',
-        ordersEndpoint: '/orders'
+        apiUrl: 'http://localhost:8000',
+        articlesEndpoint: '/articles'
       });
     }
   }
@@ -34,7 +34,7 @@ export class ConfigService {
     return this.configSignal()?.apiUrl || 'http://localhost:8080';
   }
 
-  getOrdersEndpoint(): string {
-    return this.configSignal()?.ordersEndpoint || '/orders';
+  getArticlesEndpoint(): string {
+    return this.configSignal()?.articlesEndpoint || '/articles';
   }  
 }

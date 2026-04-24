@@ -1,4 +1,4 @@
 {
-  "apiUrl": "${ORDERS_API_URL}",
-  "ordersEndpoint": "${ORDERS_ENDPOINT}"
+  "apiUrl": "${ARTICLES_API_URL}",
+  "articlesEndpoint": "${ARTICLES_ENDPOINT}"
 }

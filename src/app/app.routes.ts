@@ -1,16 +1,16 @@
 import { Routes } from '@angular/router';
-import { OrderContainer } from './features/orders/pages/order-container/order-container';
+import { ArticleContainer } from './features/articles/pages/article-container/article-container';
 
 
 
 export const routes: Routes = [
   {
-    path: 'orders',
-    component: OrderContainer
+    path: 'articles',
+    component: ArticleContainer
   },
   {
     path: '',
-    redirectTo: 'orders',
+    redirectTo: 'articles',
     pathMatch: 'full'
   }
 ];
